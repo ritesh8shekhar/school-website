@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Academy - Excellence in Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============================================
+           ADVANCED SCHOOL WEBSITE - COMPLETE CSS
+           ============================================ */
+
+        /* 1. CSS VARIABLES FOR EASY CUSTOMIZATION */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-bg: #ecf0f1;
+            --white: #ffffff;
+            --dark-text: #2c3e50;
+            --gray-text: #7f8c8d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* 2. GLOBAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+
+        /* 3. HEADER & NAVIGATION */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.2);
+        }
+
+        /* 4. HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.9) 0%, rgba(52, 152, 219, 0.9) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)" /></svg>');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 120px 2rem;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(52, 152, 219, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(231, 76, 60, 0.2) 0%, transparent 50%);
+            animation: backgroundShift 15s ease infinite;
+            pointer-events: none;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--accent-color), #c0392b);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 10px;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(231, 76, 60, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: linear-gradient(135deg, var(--white), #ecf0f1);
+            color: var(--primary-color);
+        }
+
+        .cta-button.secondary:hover {
+            background: linear-gradient(135deg, #ecf0f1, var(--white));
+        }
+
+        /* 5. FLOATING ELEMENTS IN HERO */
+        .floating-boxes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .float-box {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) translateX(20px) rotate(5deg); }
+        }
+
+        /* 6. GENERAL SECTION STYLES */
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-text);
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            margin-top: 2rem;
+        }
+
+        /* 7. ABOUT SECTION */
+        .about {
+            background: var(--white);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray-text);
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--light-bg), var(--white));
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-item i {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            min-width: 40px;
+        }
+
+        .feature-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .about-image {
+            position: relative;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.3) 0%, rgba(231, 76, 60, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 8. COURSES SECTION */
+        .courses {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            z-index: 10;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .course-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .course-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .course-card:hover .course-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .course-body {
+            padding: 2rem;
+        }
+
+        .course-duration {
+            display: inline-block;
+            background: var(--light-bg);
+            color: var(--secondary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .course-description {
+            color: var(--gray-text);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .course-details {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--light-bg);
+        }
+
+        .course-detail {
+            flex: 1;
+            text-align: center;
+        }
+
+        .course-detail strong {
+            display: block;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .course-detail span {
+            font-size: 0.85rem;
+            color: var(--gray-text);
+        }
+
+        .enroll-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .enroll-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        /* 9. STATS SECTION */
+        .stats {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 60px 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        /* 10. TESTIMONIALS SECTION */
+        .testimonials {
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 5rem;
+            color: var(--secondary-color);
+            opacity: 0.3;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .testimonial-text {
+            color: var(--gray-text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.3rem;
+            color: var(--primary-color);
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--gray-text);
+        }
+
+        .stars {
+            color: var(--warning-color);
+            margin-bottom: 1rem;
+        }
+
+        /* 11. CONTACT SECTION */
+        .contact {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .contact-text p {
+            color: var(--gray-text);
+        }
+
+        .contact-text a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-text a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px 15px;
+            border: 2px solid var(--light-bg);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-error {
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: var(--accent-color);
+            background: rgba(231, 76, 60, 0.05);
+        }
+
+        .form-group.error .form-error {
+            display: block;
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .form-group.success input,
+        .form-group.success textarea {
+            border-color: var(--success-color);
+            background: rgba(39, 174, 96, 0.05);
+        }
+
+        .submit-btn {
+            padding: 15px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .success-message {
+            display: none;
+            padding: 1rem;
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            animation: slideInLeft 0.5s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* 12. FOOTER */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 4rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* 13. SCROLL TO TOP BUTTON */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .scroll-top.show {
+            display: flex;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* 14. MODAL/POPUP */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--white);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            box-shadow: var(--shadow-hover);
+            animation: slideInDown 0.3s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            color: var(--gray-text);
+            float: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .modal-content p {
+            color: var(--gray-text);
+            line-height: 1.8;
+        }
+
+        /* 15. RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            /* Header & Nav */
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-color);
+                padding: 1rem;
+                gap: 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav a {
+                padding: 0.8rem;
+                display: block;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            /* Hero */
+            .hero {
+                padding: 80px 1.5rem;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .cta-button {
+                display: block;
+                margin: 0.5rem 0;
+            }
+
+            /* Sections */
+            section {
+                padding: 50px 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            /* About */
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            /* Courses */
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Contact */
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            /* Footer */
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            /* Scroll Top */
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero .tagline {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 40px 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .about-features {
+                gap: 1rem;
+            }
+
+            .feature-item {
+                padding: 1rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .modal-content {
+                margin: 20% auto;
+                padding: 1.5rem;
+            }
+        }
+
+        /* 16. LOADING ANIMATION */
+        .loader {
+            border: 4px solid var(--light-bg);
+            border-top: 4px solid var(--secondary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 17. BADGES & LABELS */
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* 18. SMOOTH TRANSITIONS */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Elite Academy</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+                    <li><a href="#about" onclick="navigateTo('about')">About</a></li>
+                    <li><a href="#courses" onclick="navigateTo('courses')">Courses</a></li>
+                    <li><a href="#contact" onclick="navigateTo('contact')">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HOME/HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="floating-boxes">
+            <div class="float-box" style="width: 80px; height: 80px; top: 10%; left: 5%;"></div>
+            <div class="float-box" style="width: 100px; height: 100px; top: 30%; right: 10%; animation-delay: 1s;"></div>
+            <div class="float-box" style="width: 60px; height: 60px; bottom: 20%; left: 15%; animation-delay: 2s;"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Welcome to Elite Academy</h1>
+            <p class="tagline">Transforming Education, Shaping Futures</p>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.95;">
+                Experience world-class education with cutting-edge technology and expert instructors
+            </p>
+            <div>
+                <button class="cta-button" onclick="navigateTo('courses')">Explore Courses</button>
+                <button class="cta-button secondary" onclick="showModal()">Learn More</button>
+            </div>
+            <button class="cta-button secondary" style="margin-top: 2rem;" id="welcomeBtn">
+                <i class="fas fa-heart"></i> Welcome Message
+            </button>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about">
+        <h2 class="section-title">About Elite Academy</h2>
+        <p class="section-subtitle">Leading Institution for Excellence in Education</p>
+        
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Our Mission</h3>
+                <p>
+                    At Elite Academy, we are committed to providing world-class education that empowers students to achieve their dreams and make a positive impact on society. Our comprehensive curriculum combines traditional learning with modern technology.
+                </p>
+                
+                <h3 style="margin-top: 2rem;">Why Choose Us?</h3>
+                
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-chalkboard-user"></i>
+                        <div>
+                            <h4>Expert Faculty</h4>
+                            <p>Highly qualified and experienced teachers dedicated to student success.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-laptop"></i>
+                        <div>
+                            <h4>Modern Technology</h4>
+                            <p>State-of-the-art digital learning tools and resources for enhanced education.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-globe"></i>
+                        <div>
+                            <h4>Global Perspective</h4>
+                            <p>International curriculum and cultural exchange programs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-trophy"></i>
+                        <div>
+                            <h4>Excellence Record</h4>
+                            <p>Consistent track record of student achievements and awards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054269053d?w=500&h=600&fit=crop" alt="Students studying">
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats">
+        <h2 class="section-title" style="color: var(--white);">Our Achievements</h2>
+        <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.9);">Proven Excellence in Numbers</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number" data-target="25">0</span>
+                <span class="stat-label">+ Years Experience</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="5000">0</span>
+                <span class="stat-label">+ Happy Students</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="150">0</span>
+                <span class="stat-label">+ Expert Teachers</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-target="98">0</span>
+                <span class="stat-label">% Success Rate</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES SECTION -->
+    <section id="courses" class="courses">
+        <h2 class="section-title">Our Courses</h2>
+        <p class="section-subtitle">Choose from our diverse range of professional courses</p>
+        
+        <div class="courses-grid">
+            <!-- Course 1 -->
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="course-title">Web Development</h3>
+                </div>
+                <div class="course-body">
+                    <span class="course-duration">
+                        <i class="fas fa-calendar"></i> 12 Weeks
+                    </span>
+                    <p class="course-description">
+                        Master HTML, CSS, JavaScript, and popular frameworks. Build responsive, modern websites from scratch.
+                    </p>
+                    <div class="course-details">
+                        <div class="course-detail">
+                            <strong>$299</strong>
+                            <span>Course Fee</span>
+                        </div>
+                        <div class="course-detail">
+                            <strong>450+</strong>
+                            <span>Students</span>
+                        </div>
+                    </div>
+                    <button class="enroll-btn" onclick="enrollCourse('Web Development')">Enroll Now</button>
+                </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="course-card">
+                <div class="course-header" style="background: linear-gradient(135deg, #27ae60, #16a085);">
+                    <div class="course-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="course-title">Data Science</h3>
+                </div>
+                <div class="course-body">
+                    <span class="course-duration" style="background: rgba(39, 174, 96, 0.1); color: #27ae60;">
+                        <i class="fas fa-calendar"></i> 14 Weeks
+                    </span>
+                    <p class="course-description">
+                        Learn Python, machine learning, data analysis, and visualization. Work with real-world datasets.
+                    </p>
+                    <div class="course-details">
+                        <div class="course-detail">
+                            <strong>$349</strong>
+                            <span>Course Fee</span>
+                        </div>
+                        <div class="course-detail">
+                            <strong>380+</strong>
+                            <span>Students</span>
+                        </div>
+                    </div>
+                    <button class="enroll-btn" style="background: linear-gradient(135deg, #27ae60, #16a085);" onclick="enrollCourse('Data Science')">Enroll Now</button>
+                </div>
+            </div>
+
+            <!-- Course 3 -->
+            <div class="course-card">
+                <div class="course-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                    <div class="course-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="course-title">App Development</h3>
+                </div>
+                <div class="course-body">
+                    <span class="course-duration" style="background: rgba(231, 76, 60, 0.1); color: #e74c3c;">
+                        <i class="fas fa-calendar"></i> 16 Weeks
+                    </span>
+                    <p class="course-description">
+                        Build iOS and Android apps. Learn React Native, Flutter, and native development tools.
+                    </p>
+                    <div class="course-details">
+                        <div class="course-detail">
+                            <strong>$399</strong>
+                            <span>Course Fee</span>
+                        </div>
+                        <div class="course-detail">
+                            <strong>520+</strong>
+                            <span>Students</span>
+                        </div>
+                    </div>
+                    <button class="enroll-btn" style="background: linear-gradient(135deg, #e74c3c, #c0392b);" onclick="enrollCourse('App Development')">Enroll Now</button>
+                </div>
+            </div>
+
+            <!-- Course 4 -->
+            <div class="course-card">
+                <div class="course-header" style="background: linear-gradient(135deg, #f39c12, #d68910);">
+                    <div class="course-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="course-title">UI/UX Design</h3>
+                </div>
+                <div class="course-body">
+                    <span class="course-duration" style="background: rgba(243, 156, 18, 0.1); color: #f39c12;">
+                        <i class="fas fa-calendar"></i> 10 Weeks
+                    </span>
+                    <p class="course-description">
+                        Master design principles, Figma, Adobe XD, and user experience optimization techniques.
+                    </p>
+                    <div class="course-details">
+                        <div class="course-detail">
+                            <strong>$279</strong>
+                            <span>Course Fee</span>
+                        </div>
+                        <div class="course-detail">
+                            <strong>420+</strong>
+                            <span>Students</span>
+                        </div>
+                    </div>
+                    <button class="enroll-btn" style="background: linear-gradient(135deg, #f39c12, #d68910);" onclick="enrollCourse('UI/UX Design')">Enroll Now</button>
+                </div>
+            </div>
+
+            <!-- Course 5 -->
+            <div class="course-card">
+                <div class="course-header" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">
+                    <div class="course-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="course-title">Cybersecurity</h3>
+                </div>
+                <div class="course-body">
+                    <span class="course-duration" style="background: rgba(155, 89, 182, 0.1); color: #9b59b6;">
+                        <i class="fas fa-calendar"></i> 15 Weeks
+                    </span>
+                    <p class="course-description">
+                        Secure networks, ethical hacking, and advanced security protocols. Become a certified professional.
+                    </p>
+                    <div class="course-details">
+                        <div class="course-detail">
+                            <strong>$379</strong>
+                            <span>Course Fee</span>
+                        </div>
+                        <div class="course-detail">
+                            <strong>290+</strong>
+                            <span>Students</span>
+                        </div>
+                    </div>
+                    <button class="enroll-btn" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);" onclick="enrollCourse('Cybersecurity')">Enroll Now</button>
+                </div>
+            </div>
+
+            <!-- Course 6 -->
+            <div class="course-card">
+                <div class="course-header" style="background: linear-gradient(135deg, #1abc9c, #16a085);">
+                    <div class="course-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="course-title">AI & Machine Learning</h3>
+                </div>
+                <div class="course-body">
+                    <span class="course-duration" style="background: rgba(26, 188, 156, 0.1); color: #1abc9c;">
+                        <i class="fas fa-calendar"></i> 18 Weeks
+                    </span>
+                    <p class="course-description">
+                        Advanced AI concepts, neural networks, and deep learning. Build intelligent applications.
+                    </p>
+                    <div class="course-details">
+                        <div class="course-detail">
+                            <strong>$449</strong>
+                            <span>Course Fee</span>
+                        </div>
+                        <div class="course-detail">
+                            <strong>350+</strong>
+                            <span>Students</span>
+                        </div>
+                    </div>
+                    <button class="enroll-btn" style="background: linear-gradient(135deg, #1abc9c, #16a085);" onclick="enrollCourse('AI & Machine Learning')">Enroll Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials">
+        <h2 class="section-title">Student Testimonials</h2>
+        <p class="section-subtitle">Hear from our successful graduates</p>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    "Elite Academy transformed my career! The instructors are amazing and the curriculum is up-to-date with industry standards."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AJ</div>
+                    <div class="author-info">
+                        <h4>Arun Joshi</h4>
+                        <p>Software Developer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    "The practical projects and real-world experience gained here gave me the confidence to land my dream job at a top tech company."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">PS</div>
+                    <div class="author-info">
+                        <h4>Priya Sharma</h4>
+                        <p>Data Scientist</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">
+                    "Excellent learning environment, supportive instructors, and state-of-the-art facilities. Highly recommended for anyone serious about tech education."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar" style="background: linear-gradient(135deg, #f39c12, #d68910);">RK</div>
+                    <div class="author-info">
+                        <h4>Rohan Kumar</h4>
+                        <p>UI/UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">We'd love to hear from you. Send us a message!</p>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Address</h3>
+                        <p>123 Education Street<br>Learning City, LC 12345<br>India</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Phone</h3>
+                        <p><a href="tel:+919876543210">+91 98765 43210</a><br>
+                        <a href="tel:+919876543211">+91 98765 43211</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Email</h3>
+                        <p><a href="mailto:info@eliteacademy.com">info@eliteacademy.com</a><br>
+                        <a href="mailto:support@eliteacademy.com">support@eliteacademy.com</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Business Hours</h3>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
+                        Saturday: 10:00 AM - 4:00 PM<br>
+                        Sunday: Closed</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i> Thank you! We'll get back to you soon.
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name <span style="color: var(--accent-color);">*</span></label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Your full name">
+                    <div class="form-error">Please enter a valid name (minimum 3 characters)</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span style="color: var(--accent-color);">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com">
+                    <div class="form-error">Please enter a valid email address</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Interested Course</label>
+                    <select id="course" name="course" style="padding: 12px 15px; border: 2px solid var(--light-bg); border-radius: 8px; font-family: inherit; font-size: 1rem; background: var(--white);">
+                        <option value="">Select a course</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="App Development">App Development</option>
+                        <option value="UI/UX Design">UI/UX Design</option>
+                        <option value="Cybersecurity">Cybersecurity</option>
+                        <option value="AI & Machine Learning">AI & Machine Learning</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message <span style="color: var(--accent-color);">*</span></label>
+                    <textarea id="message" name="message" placeholder="Your message here..." required></textarea>
+                    <div class="form-error">Please enter a message (minimum 10 characters)</div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> Elite Academy</h3>
+                <p>Transforming education through excellence, innovation, and dedicated instruction.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" onclick="return false;">Privacy Policy</a></li>
+                    <li><a href="#" onclick="return false;">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="mailto:support@eliteacademy.com">Contact Support</a></li>
+                    <li><a href="#" onclick="return false;">FAQ</a></li>
+                    <li><a href="#" onclick="return false;">Live Chat</a></li>
+                    <li><a href="#" onclick="return false;">Documentation</a></li>
+                    <li><a href="#" onclick="return false;">Community Forum</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get updates about new courses and offers.</p>
+                <form style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                    <input type="email" placeholder="Your email" style="flex: 1; padding: 0.8rem; border: none; border-radius: 5px; font-size: 0.9rem;">
+                    <button type="submit" style="padding: 0.8rem 1.5rem; background: var(--secondary-color); color: var(--white); border: none; border-radius: 5px; cursor: pointer; transition: var(--transition);">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Elite Academy. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent-color);"></i> for education</p>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- MODAL -->
+    <div id="learnMoreModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2><i class="fas fa-lightbulb"></i> About Elite Academy</h2>
+            <p>
+                Elite Academy is a leading educational institution dedicated to providing world-class education in technology and professional development. With over 25 years of experience, we've successfully trained thousands of students who are now working at top companies worldwide.
+            </p>
+            <p style="margin-top: 1rem;">
+                Our commitment to excellence, innovative teaching methods, and industry-relevant curriculum make us the choice of students who want to succeed in their careers.
+            </p>
+            <button class="cta-button" style="width: 100%; margin-top: 1.5rem;" onclick="closeModal(); navigateTo('courses');">
+                Explore Our Courses
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        /* ============================================
+           ADVANCED JAVASCRIPT FUNCTIONALITY
+           ============================================ */
+
+        // 1. MOBILE MENU TOGGLE
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            menuToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // 2. SCROLL TO TOP BUTTON
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        scrollTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 3. NAVIGATION FUNCTION
+        function navigateTo(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // 4. MODAL FUNCTIONS
+        const learnMoreModal = document.getElementById('learnMoreModal');
+
+        function showModal() {
+            learnMoreModal.style.display = 'block';
+        }
+
+        function closeModal() {
+            learnMoreModal.style.display = 'none';
+        }
+
+        window.addEventListener('click', function(event) {
+            if (event.target === learnMoreModal) {
+                learnMoreModal.style.display = 'none';
+            }
+        });
+
+        // 5. FORM VALIDATION
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        function validateForm() {
+            let isValid = true;
+            const fullName = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+
+            // Reset all errors
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error', 'success');
+            });
+
+            // Validate Full Name
+            if (fullName.value.trim().length < 3) {
+                markError(fullName);
+                isValid = false;
+            } else {
+                markSuccess(fullName);
+            }
+
+            // Validate Email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email.value.trim())) {
+                markError(email);
+                isValid = false;
+            } else {
+                markSuccess(email);
+            }
+
+            // Validate Message
+            if (message.value.trim().length < 10) {
+                markError(message);
+                isValid = false;
+            } else {
+                markSuccess(message);
+            }
+
+            return isValid;
+        }
+
+        function markError(input) {
+            input.parentElement.classList.add('error');
+            input.parentElement.classList.remove('success');
+        }
+
+        function markSuccess(input) {
+            input.parentElement.classList.add('success');
+            input.parentElement.classList.remove('error');
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+
+            if (validateForm()) {
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Get form data
+                const formData = {
+                    name: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    course: document.getElementById('course').value,
+                    message: document.getElementById('message').value
+                };
+
+                // Log form data (in real app, send to server)
+                console.log('Form submitted:', formData);
+
+                // Show alert
+                setTimeout(() => {
+                    alert(`✅ Thank you, ${formData.name}! Your message has been sent successfully. We'll contact you soon at ${formData.email}`);
+                }, 500);
+
+                // Reset form
+                contactForm.reset();
+                document.querySelectorAll('.form-group').forEach(group => {
+                    group.classList.remove('error', 'success');
+                });
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // 6. COUNTER ANIMATION FOR STATS
+        function animateCounter() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200; // Speed of animation
+
+            const startAnimation = function() {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const increment = target / speed;
+                    let current = 0;
+
+                    const updateCount = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.textContent = Math.ceil(current);
+                            setTimeout(updateCount, 10);
+                        } else {
+                            counter.textContent = target + (counter.textContent.includes('%') ? '' : '');
+                        }
+                    };
+
+                    updateCount();
+                });
+            };
+
+            // Trigger animation when stats section is in view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        startAnimation();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsSection = document.querySelector('.stats');
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+        }
+
+        animateCounter();
+
+        // 7. WELCOME BUTTON
+        const welcomeBtn = document.getElementById('welcomeBtn');
+        let welcomeShown = false;
+
+        welcomeBtn.addEventListener('click', function() {
+            welcomeShown = !welcomeShown;
+            if (welcomeShown) {
+                alert('🎓 Welcome to Elite Academy!\n\nWe are thrilled to have you here. Join thousands of successful students who have transformed their careers with us.\n\nLet\'s embark on your learning journey together!');
+                welcomeBtn.style.background = 'linear-gradient(135deg, #27ae60, #16a085)';
+                welcomeBtn.innerHTML = '<i class="fas fa-check"></i> Welcome Message Shown';
+            } else {
+                welcomeBtn.style.background = '';
+                welcomeBtn.innerHTML = '<i class="fas fa-heart"></i> Welcome Message';
+            }
+        });
+
+        // 8. ENROLL BUTTON FUNCTION
+        function enrollCourse(courseName) {
+            document.getElementById('course').value = courseName;
+            navigateTo('contact');
+            
+            // Add visual feedback
+            const courseSelect = document.getElementById('course');
+            courseSelect.style.borderColor = 'var(--secondary-color)';
+            courseSelect.style.boxShadow = '0 0 0 3px rgba(52, 152, 219, 0.1)';
+            
+            setTimeout(() => {
+                courseSelect.style.borderColor = '';
+                courseSelect.style.boxShadow = '';
+            }, 2000);
+        }
+
+        // 9. ACTIVE NAVIGATION LINK
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = 'var(--accent-color)';
+                }
+            });
+        });
+
+        // 10. SMOOTH PAGE LOAD ANIMATION
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '1';
+        });
+
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.5s ease';
+
+        // 11. KEYBOARD NAVIGATION
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+            if (event.ctrlKey && event.key === 'k') {
+                event.preventDefault();
+                // Could open a search modal
+            }
+        });
+
+        // 12. LAZY LOADING SIMULATION
+        const lazyElements = document.querySelectorAll('[data-lazy]');
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('loaded');
+                    imageObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        // 13. FORM INPUT FOCUS EFFECTS
+        document.querySelectorAll('input, textarea, select').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        // 14. DYNAMIC YEAR IN FOOTER
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpan = document.querySelector('.footer-bottom p');
+            if (yearSpan) {
+                const currentYear = new Date().getFullYear();
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2024', currentYear);
+            }
+        });
+
+        // 15. PERFORMANCE OPTIMIZATION - DEBOUNCE SCROLL
+        let scrollTimeout;
+        window.addEventListener('scroll', function() {
+            if (scrollTimeout) {
+                window.cancelAnimationFrame(scrollTimeout);
+            }
+            scrollTimeout = window.requestAnimationFrame(function() {
+                // Scroll events handled above
+            });
+        }, { passive: true });
+
+    </script>
+
+</body>
+</html>
